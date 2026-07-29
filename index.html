@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Huddle Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fa; color: #1a2b3c; line-height: 1.55; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #003e73 0%, #0a5ca8 100%);
+    color: #fff; padding: 34px 24px 30px; box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; }
+  header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.3px; }
+  header p { margin-top: 6px; opacity: 0.9; font-size: 0.95rem; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 30px 24px 60px; }
+
+  .purpose {
+    background: #eef3fb; border: 1px solid #cddef2; border-left: 4px solid #0a5ca8;
+    border-radius: 12px; padding: 18px 22px; margin-bottom: 12px;
+  }
+  .purpose .q { font-size: 1.02rem; color: #003e73; font-weight: 600; }
+  .purpose .not { margin-top: 10px; font-size: 0.9rem; color: #56697c; font-style: italic; }
+
+  .section-title {
+    font-size: 1.25rem; font-weight: 700; color: #003e73;
+    margin: 30px 0 14px; display: flex; align-items: center; gap: 10px;
+  }
+
+  /* role cards */
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 14px; }
+  .role {
+    background: #fff; border: 1px solid #e8eef4; border-radius: 14px; padding: 16px 18px;
+    border-top: 4px solid #0a5ca8;
+  }
+  .role .rname {
+    display: flex; align-items: center; gap: 8px; font-weight: 700; color: #003e73;
+    font-size: 1.02rem; margin-bottom: 8px;
+  }
+  .role .rname .ic {
+    width: 32px; height: 32px; border-radius: 8px; background: #eef4fb;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .role p { font-size: 0.9rem; color: #33465a; }
+  .role.msa { border-top-color: #0a5ca8; }
+  .role.lpn { border-top-color: #2f855a; }
+  .role.rn { border-top-color: #b8860b; }
+  .role.prov { border-top-color: #6b46c1; }
+  .role.mgr { border-top-color: #c53030; }
+
+  /* agenda timeline */
+  .agenda { background: #fff; border: 1px solid #e8eef4; border-radius: 14px; padding: 8px 20px; }
+  .ag-row {
+    display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eef1f4;
+  }
+  .ag-row:last-child { border-bottom: none; }
+  .ag-time {
+    flex-shrink: 0; width: 74px; text-align: center;
+    background: #003e73; color: #fff; border-radius: 10px; padding: 8px 4px;
+    font-weight: 700; font-size: 0.82rem; line-height: 1.2;
+  }
+  .ag-time small { display: block; font-size: 0.62rem; font-weight: 400; opacity: 0.85; }
+  .ag-topic { font-size: 0.95rem; color: #33465a; }
+  .ag-total { text-align: right; font-size: 0.82rem; color: #8494a3; margin-top: 8px; font-style: italic; }
+
+  .note-band {
+    background: #eef7f1; border: 1px solid #cbe6d5; border-radius: 12px; padding: 14px 18px; margin-top: 14px;
+    font-size: 0.92rem; color: #2c5340;
+  }
+
+  /* template */
+  .template { background: #fff; border: 1px solid #e8eef4; border-radius: 14px; padding: 22px 24px; }
+  .tpl-top { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .field { }
+  .field label { display: block; font-size: 0.8rem; font-weight: 700; color: #56697c; margin-bottom: 4px; }
+  .field .line { border-bottom: 2px solid #cfdbe6; height: 26px; }
+  .tpl-slots {
+    background: #f7fafd; border: 1px solid #e4edf5; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
+  }
+  .tpl-slots .sh { font-weight: 700; color: #003e73; margin-bottom: 10px; font-size: 0.95rem; }
+  .slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; }
+  .slot { display: flex; align-items: center; gap: 8px; }
+  .slot .sl { font-size: 0.86rem; color: #33465a; flex: 1; }
+  .slot .box { width: 42px; border-bottom: 2px solid #cfdbe6; height: 22px; }
+
+  table.roster { width: 100%; border-collapse: collapse; }
+  table.roster th {
+    background: #0a5ca8; color: #fff; text-align: left; padding: 10px 12px; font-size: 0.85rem;
+  }
+  table.roster td { border: 1px solid #e4edf5; height: 34px; padding: 4px 10px; }
+  table.roster td.vn { width: 40%; background: #fafbfc; }
+
+  footer { text-align: center; color: #9aa9b7; font-size: 0.8rem; padding: 20px; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.4rem; }
+    .tpl-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Daily Huddle</h1>
+      <p>PACT Daily Huddle Workflow</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">🎯 Purpose</div>
+    <div class="purpose">
+      <div class="q">The daily huddle should answer: What is happening today, what could disrupt care, who owns the issue, and what needs to be solved before the Veteran arrives?</div>
+      <div class="not">The huddle should <strong>not</strong> become a long chart review or a second schedule scrub.</div>
+    </div>
+
+    <div class="section-title">1️⃣ Before the Huddle</div>
+    <div class="roles">
+      <div class="role msa">
+        <div class="rname"><span class="ic">🗓️</span> MSA</div>
+        <p>Review schedule, cancellations, walk-ins, check-in issues, appointment type problems, video/telephone visit readiness.</p>
+      </div>
+      <div class="role lpn">
+        <div class="rname"><span class="ic">💉</span> LPN</div>
+        <p>Review rooming needs, equipment, immunizations, clinical reminders, paperwork, forms, vitals/screening needs.</p>
+      </div>
+      <div class="role rn">
+        <div class="rname"><span class="ic">🩺</span> RN Care Manager</div>
+        <p>Review high-risk Veterans, post-discharge follow-ups, urgent messages, abnormal results, care coordination barriers.</p>
+      </div>
+      <div class="role prov">
+        <div class="rname"><span class="ic">👨‍⚕️</span> Provider</div>
+        <p>Identify complex visits, needed warm handoffs, schedule concerns, urgent clinical priorities.</p>
+      </div>
+      <div class="role mgr">
+        <div class="rname"><span class="ic">📊</span> Manager</div>
+        <p>Review staffing, call-outs, provider coverage, high-risk operational issues.</p>
+      </div>
+    </div>
+
+    <div class="section-title">2️⃣ The Huddle</div>
+    <div class="agenda">
+      <div class="ag-row">
+        <div class="ag-time">1<small>minute</small></div>
+        <div class="ag-topic">Staffing, provider coverage, clinic status</div>
+      </div>
+      <div class="ag-row">
+        <div class="ag-time">2<small>minutes</small></div>
+        <div class="ag-topic">Schedule concerns, openings, walk-ins, same-day access</div>
+      </div>
+      <div class="ag-row">
+        <div class="ag-time">3<small>minutes</small></div>
+        <div class="ag-topic">High-risk Veterans or complex visits</div>
+      </div>
+      <div class="ag-row">
+        <div class="ag-time">2<small>minutes</small></div>
+        <div class="ag-topic">Care coordination needs: pharmacy, social work, PC-MHI, specialty care</div>
+      </div>
+      <div class="ag-row">
+        <div class="ag-time">2<small>minutes</small></div>
+        <div class="ag-topic">Open urgent messages, labs, consults, encounters</div>
+      </div>
+      <div class="ag-row">
+        <div class="ag-time">2<small>minutes</small></div>
+        <div class="ag-topic">Barriers, assignments, and due times</div>
+      </div>
+      <div class="ag-row">
+        <div class="ag-time">1<small>minute</small></div>
+        <div class="ag-topic">Confirm owner for each unresolved item</div>
+      </div>
+    </div>
+    <div class="ag-total">≈ 13 minutes total</div>
+
+    <div class="note-band">
+      PACT huddles work best when they support daily troubleshooting, role clarity, and coordinated care across the team. VA describes PACT as coordinated, collaborative, and centered on the Veteran's goals and needs.
+    </div>
+
+    <div class="section-title">📝 Daily Huddle Template</div>
+    <div class="template">
+      <div class="tpl-top">
+        <div class="field"><label>Date</label><div class="line"></div></div>
+        <div class="field"><label>PACT Team</label><div class="line"></div></div>
+        <div class="field"><label>Same Day Slots Available</label><div class="line"></div></div>
+      </div>
+
+      <div class="tpl-slots">
+        <div class="sh">Appointments scheduled today</div>
+        <div class="slot-grid">
+          <div class="slot"><span class="sl">Annual</span><span class="box"></span></div>
+          <div class="slot"><span class="sl">6-month f/u</span><span class="box"></span></div>
+          <div class="slot"><span class="sl">Discharge f/u</span><span class="box"></span></div>
+          <div class="slot"><span class="sl">Pre-op</span><span class="box"></span></div>
+          <div class="slot"><span class="sl">New patient</span><span class="box"></span></div>
+          <div class="slot"><span class="sl">Problem focused</span><span class="box"></span></div>
+        </div>
+      </div>
+
+      <table class="roster">
+        <thead>
+          <tr><th>Veteran Name</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="vn"></td><td></td></tr>
+          <tr><td class="vn"></td><td></td></tr>
+          <tr><td class="vn"></td><td></td></tr>
+          <tr><td class="vn"></td><td></td></tr>
+          <tr><td class="vn"></td><td></td></tr>
+          <tr><td class="vn"></td><td></td></tr>
+          <tr><td class="vn"></td><td></td></tr>
+          <tr><td class="vn"></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>Daily Huddle · For internal VA use</footer>
+</body>
+</html>
